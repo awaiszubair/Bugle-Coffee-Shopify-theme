@@ -164,3 +164,70 @@ h1.gold,h2.gold,h3.gold,.gold{background:var(--yellow);background-clip:text;-web
 .reference-gear .buy-row .demo-add:disabled{opacity:1;cursor:not-allowed;transform:none;filter:none}
 .news-coffee-story .story-block{padding-top:5vw}
 @media(max-width:800px){.header-actions .header-icon svg{width:22px;height:22px}}
+/* V5 PDF page 2 (shop) and page 4 (news): separate, original layouts. */
+.bugle-shop-page{--shop-bg:#181411;background:var(--shop-bg)}
+.bugle-shop-page .shop-banner{min-height:0;max-height:none;aspect-ratio:612/315;background-size:100% 100%,103% auto;background-position:center,center 58%;padding:4vw 8vw;background-image:linear-gradient(180deg,rgba(15,10,7,.05),rgba(15,10,7,.20)),var(--photo)}
+.bugle-shop-page .shop-banner h1{font-size:clamp(48px,8vw,122px)}
+.bugle-shop-page .shop-feature,.bugle-shop-page .shop-coffee-story{width:100%;max-width:none;background:var(--shop-bg);margin:0;padding:0 4.6%}
+.bugle-shop-page .shop-product{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,50%) minmax(0,35%);gap:15%;align-items:center;min-height:60.5vw;padding:5.8vw 5.5vw 6.8vw;border-bottom:2px solid transparent;border-image:var(--yellow) 1;overflow:hidden}
+.bugle-shop-page .shop-product>div{z-index:1;position:relative}
+.bugle-shop-page .shop-product h2{font-size:clamp(40px,8.05vw,120px);line-height:.96;margin:0 0 2.9vw}
+.bugle-shop-page .shop-product p{font-size:clamp(12px,1.25vw,19px);font-weight:400;line-height:1.58;margin:0 0 1.25em}
+.bugle-shop-page .shop-texas-flag{position:absolute;z-index:0;left:41.7%;top:10.5%;width:39.2%;height:auto;pointer-events:none}
+.bugle-shop-page .coffee-bag{justify-content:center;gap:2.75vw}
+.bugle-shop-page .coffee-bag img{width:82%;max-height:38vw;min-height:0;object-fit:contain;filter:drop-shadow(0 6px 9px rgba(0,0,0,.42));height:auto}
+.bugle-shop-page .coffee-bag .btn{min-width:clamp(130px,15.5vw,235px)}
+.bugle-shop-page .shop-black-feature .shop-product{border:0;min-height:59vw;padding:7.8vw 2.3vw 2vw;grid-template-columns:minmax(0,48%) minmax(0,34%);gap:18%}
+.bugle-shop-page .shop-black-feature .shop-product h2{margin-bottom:2vw}
+.bugle-shop-page .shop-coffee-story .story-block{padding:7.7vw 0 8.5vw;border:0}
+.bugle-shop-page .shop-pecan-story .story-block{border-bottom:2px solid transparent;border-image:var(--yellow) 1}
+.bugle-shop-page .shop-coffee-story h2{font-size:clamp(42px,8.2vw,120px);line-height:.96;margin:0 0 3.3vw;background:var(--silver-type);background-clip:text;-webkit-background-clip:text;color:transparent}
+.bugle-shop-page .shop-coffee-story .story-note{font-size:clamp(10px,1.05vw,16px);background:#1b1713;padding:1.5vw 2vw}
+.bugle-shop-page .story-pics.pecan{display:flex;position:relative;align-items:center;justify-content:center;max-width:none;width:91%;margin:5vw auto 7.5vw;isolation:isolate}
+.bugle-shop-page .story-pics.pecan img{max-height:none;object-fit:cover}
+.bugle-shop-page .story-pics.pecan img:nth-child(2){width:76%;aspect-ratio:1.6;position:relative;z-index:2;transform:none}
+.bugle-shop-page .story-pics.pecan img:first-child,.bugle-shop-page .story-pics.pecan img:last-child{position:absolute;width:42%;height:82%;z-index:1;object-fit:cover}
+.bugle-shop-page .story-pics.pecan img:first-child{left:0}.bugle-shop-page .story-pics.pecan img:last-child{right:0}
+.bugle-shop-page .story-pics.black{width:60%;max-width:none;gap:.6vw;margin:5vw auto 6vw}
+.bugle-shop-page .story-pics.black img{max-height:none}
+.bugle-shop-page .shop-coffee-story .story-block>p:not(.story-note){max-width:85%;font-size:clamp(12px,1.24vw,18px);font-weight:400;line-height:1.55;margin:0 auto 5vw}
+.bugle-shop-page .shop-antlers{width:38%;max-width:620px;margin:2vw auto 0}
+.bugle-shop-page .shop-black-story .story-block{padding-top:6.2vw}
+.bugle-shop-page .footer{background:var(--shop-bg);border-top:0}
+.bugle-news-page{--news-bg:#171310;background:var(--news-bg)}
+.bugle-news-page .news-banner{min-height:0;max-height:none;aspect-ratio:612/313;padding:3vw 9vw 5vw;background-image:linear-gradient(180deg,transparent 30%,rgba(23,19,16,.10) 64%,var(--news-bg) 100%),var(--photo);background-size:100% 100%,113% auto;background-position:center,center 55%}
+.bugle-news-page .news-banner h1{font-size:clamp(46px,8.05vw,120px)}
+.bugle-news-page .news-banner p{font-size:clamp(12px,1.24vw,18px);line-height:1.55;max-width:90%;margin:3.3vw auto 0}
+.bugle-news-page .intro{background:var(--news-bg);width:100%;max-width:none;padding:6.4vw 9% 5.1vw}
+.bugle-news-page .intro h2{font-size:clamp(40px,8.3vw,120px);line-height:.96;margin:0 0 4.7vw}
+.bugle-news-page .intro p{max-width:86%;font-size:clamp(12px,1.25vw,19px);line-height:1.65;margin:0 auto 3.2vw}
+.bugle-news-page .intro .notice{max-width:80%;background:#1a1612;padding:2.6vw 1.6vw;margin:5.6vw auto 0;font-size:clamp(11px,1.15vw,17px)}
+.bugle-news-page .form-shell{background:var(--news-bg);width:100%;max-width:none;padding:2.8vw 9% 9.8vw}
+.bugle-news-page .signup-form{background:var(--news-bg);width:100%;max-width:none;padding:3.8vw 8.5vw 4.4vw;border-color:#3a332d}
+.bugle-news-page .signup-form .btn.wide{min-height:clamp(42px,4.2vw,64px)}
+.bugle-news-page .signup-form hr{margin-left:-8.5vw;margin-right:-8.5vw;border-top:2px solid #dedbd8}
+.bugle-news-page .footer{background:var(--news-bg)}
+@media(max-width:800px){
+ .bugle-shop-page .shop-banner,.bugle-news-page .news-banner{aspect-ratio:auto;min-height:420px;background-size:100% 100%,cover}
+ .bugle-shop-page .shop-product,.bugle-shop-page .shop-black-feature .shop-product{min-height:0;padding:44px 4% 44px;gap:6%;grid-template-columns:minmax(0,52%) minmax(0,42%)}
+ .bugle-shop-page .shop-texas-flag{left:46%;top:12%;width:43%}
+ .bugle-shop-page .coffee-bag img{width:88%;max-height:50vw}
+ .bugle-shop-page .shop-product h2{margin-bottom:18px}
+ .bugle-shop-page .story-pics.black{width:80%}
+ .bugle-news-page .intro{padding:46px 6% 34px}
+ .bugle-news-page .intro p,.bugle-news-page .intro .notice{max-width:100%}
+ .bugle-news-page .form-shell{padding:25px 6% 55px}
+ .bugle-news-page .signup-form{padding:30px 6%}
+ .bugle-news-page .signup-form hr{margin-left:-6%;margin-right:-6%}
+}
+@media(max-width:520px){
+ .bugle-shop-page .shop-product,.bugle-shop-page .shop-black-feature .shop-product{grid-template-columns:1fr;gap:22px;padding:42px 6%}
+ .bugle-shop-page .shop-texas-flag{width:63%;top:auto;bottom:83px;left:4%}
+ .bugle-shop-page .coffee-bag img{width:53%;max-height:280px}
+ .bugle-shop-page .coffee-bag{gap:18px}
+ .bugle-shop-page .shop-coffee-story .story-block{padding:40px 0 46px}
+ .bugle-shop-page .shop-coffee-story .story-block>p:not(.story-note){max-width:96%;margin-bottom:28px}
+ .bugle-shop-page .story-pics.black{width:90%}
+ .bugle-news-page .news-banner p{max-width:100%;margin-top:22px}
+ .bugle-news-page .signup-form{padding:28px 5%}
+}

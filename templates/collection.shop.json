@@ -15,12 +15,22 @@
     "s3": {
       "type": "newsletter",
       "settings": {}
+    },
+    "pecanstory": {
+      "settings": {},
+      "type": "news-pecan-story"
+    },
+    "blackstory": {
+      "settings": {},
+      "type": "news-black-story"
     }
   },
   "order": [
     "s0",
     "s1",
+    "pecanstory",
     "s2",
+    "blackstory",
     "s3"
   ]
 }
