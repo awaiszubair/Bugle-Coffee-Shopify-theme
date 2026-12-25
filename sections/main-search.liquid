@@ -1,0 +1,2 @@
+<section class="container intro"><h1>Search</h1><form action="{{ routes.search_url }}"><input name="q" value="{{ search.terms | escape }}" aria-label="Search"><button class="btn yellow">SEARCH</button></form>{% if search.performed %}{% paginate search.results by 20 %}{% for item in search.results %}<p><a href="{{ item.url }}">{{ item.title }}</a></p>{% else %}<p>No results.</p>{% endfor %}{{ paginate | default_pagination }}{% endpaginate %}{% endif %}</section>
+{% schema %}{"name": "Main Search", "settings": [], "presets": [{"name": "Main Search"}]}{% endschema %}

@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "s0": {
+      "type": "contact-hero",
+      "settings": {}
+    },
+    "s1": {
+      "type": "contact-info",
+      "settings": {}
+    },
+    "s2": {
+      "type": "contact-social",
+      "settings": {}
+    }
+  },
+  "order": [
+    "s0",
+    "s1",
+    "s2"
+  ]
+}

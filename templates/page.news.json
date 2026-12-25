@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "s0": {
+      "type": "news-hero",
+      "settings": {}
+    },
+    "s1": {
+      "type": "news-intro",
+      "settings": {}
+    },
+    "s2": {
+      "type": "news-form",
+      "settings": {}
+    }
+  },
+  "order": [
+    "s0",
+    "s1",
+    "s2"
+  ]
+}

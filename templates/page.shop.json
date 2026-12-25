@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "s0": {
+      "type": "shop-hero",
+      "settings": {}
+    },
+    "s1": {
+      "type": "shop-pecan",
+      "settings": {}
+    },
+    "s2": {
+      "type": "shop-black",
+      "settings": {}
+    },
+    "s3": {
+      "type": "newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "s0",
+    "s1",
+    "s2",
+    "s3"
+  ]
+}

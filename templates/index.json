@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "s0": {
+      "type": "home-hero",
+      "settings": {}
+    },
+    "s1": {
+      "type": "home-coffee",
+      "settings": {}
+    },
+    "s2": {
+      "type": "home-heritage",
+      "settings": {}
+    },
+    "s3": {
+      "type": "home-gear",
+      "settings": {}
+    },
+    "s4": {
+      "type": "home-blog",
+      "settings": {}
+    }
+  },
+  "order": [
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+  ]
+}
