@@ -5,7 +5,7 @@
       <h2>GET THE <span class="gold">LATEST UPDATES</span></h2>
       <p>PLEASE COMPLETE THE FORM BELOW TO RECEIVE THE UPDATES THAT INTEREST YOU.</p>
     </div>
-    {% form 'contact', id: 'NewsSignup' %}
+    {% form 'contact', id: 'NewsSignup', class: 'news-signup-native' %}
       <input type="hidden" name="contact[body]" value="Notification preferences signup">
       {% if form.posted_successfully? %}
         <p class="news-form-status" role="status">Thank you. Your notification preferences have been received.</p>
