@@ -65,3 +65,91 @@ h1.gold,h2.gold,h3.gold,.gold{background:var(--yellow);background-clip:text;-web
 @media(max-width:800px){.header .brand img.wordmark{width:clamp(142px,28vw,220px);max-width:none;height:auto;border-radius:0}}
 @media(max-width:480px){.header .brand img.wordmark{width:142px;max-width:none;height:auto;border-radius:0}}
 @media(min-width:801px){.home-hero .hero-small{max-width:1210px;margin:2.4vw auto 0}}
+/* Home page V5 reference: gear, editorial cards and shared footer.
+   Scoped so existing commerce and news-page layouts remain unchanged. */
+.reference-gear,.reference-blog {
+  width:100%;max-width:none;margin:0;background:#0c0c0c;color:#ddd9d5;
+}
+.reference-gear{padding:clamp(64px,6.9vw,110px) 0 clamp(60px,6.9vw,110px)}
+.reference-gear .center{padding:0 5%}
+.reference-gear .eyebrow{display:flex;align-items:center;justify-content:center;gap:.65em;font-size:clamp(12px,1.28vw,19px);font-weight:400;letter-spacing:0;margin:0 0 2vw}
+.reference-gear .eyebrow::before,.reference-gear .eyebrow::after{content:"";display:block;width:clamp(38px,8vw,125px);height:3px;background:var(--yellow)}
+.reference-gear h2,.reference-blog h2{font-size:clamp(46px,8.1vw,120px);line-height:.98;color:#f3f3f3;background:none;margin:0}
+.reference-gear .center>p{font-size:clamp(13px,1.31vw,19px);line-height:1.65;max-width:min(62%,930px);margin:2vw auto 0}
+.reference-gear .gear-grid{width:min(82.5%,1260px);margin:clamp(48px,8.5vw,132px) auto clamp(58px,9.4vw,146px);grid-template-columns:repeat(3,minmax(0,1fr));gap:7.3%}
+.reference-gear .gear-card{position:relative;display:flex;flex-direction:column;border:1px solid #242424;border-top:0;background:#0e0e0e;min-width:0}
+.reference-gear .gear-card::before{content:"";position:absolute;top:0;left:-1px;right:-1px;height:2px;background:var(--accent);z-index:1}
+.reference-gear .gear-gold{--accent:var(--yellow);--card-label:#ffe32b}
+.reference-gear .gear-blue{--accent:linear-gradient(90deg,#243e79 50%,#ad1722 50%);--card-label:#d8e3f5}
+.reference-gear .gear-silver{--accent:var(--metal);--card-label:#d6d6d6}
+.reference-gear .gear-img{height:auto;min-height:0;max-height:none;aspect-ratio:287/269;background:var(--photo) center/cover;overflow:hidden}
+.reference-gear .gear-img img{width:68%;height:80%;object-fit:contain}
+.reference-gear .gear-img img.gear-reference-image{width:100%;height:100%;object-fit:cover}
+.reference-gear .gear-info{padding:clamp(12px,1.4vw,22px);display:flex;flex-direction:column;flex:1}
+.reference-gear .gear-info small{font:700 clamp(8px,.67vw,11px)/1.3 var(--body-font);letter-spacing:.2em;color:var(--card-label)}
+.reference-gear .gear-info h3{color:#e9e6e3;font-size:clamp(22px,2.05vw,32px);line-height:1.08;letter-spacing:0;margin:.45em 0}
+.reference-gear .gear-info p{color:#aaa5a0;font:400 clamp(11px,.86vw,14px)/1.6 var(--body-font);margin:0 0 .9em}
+.reference-gear .buy-row{margin-top:auto;border-top:1px solid #252525;padding-top:10px;gap:6px;flex-wrap:wrap}
+.reference-gear .buy-row b{font:700 clamp(13px,1.1vw,17px)/1.2 var(--body-font);color:#e7e3df}
+.reference-gear .buy-row .btn{background:var(--yellow);font:800 clamp(9px,.69vw,11px)/1.15 var(--body-font);letter-spacing:.12em;padding:9px 13px;min-height:32px;border:0}
+.reference-gear .gear-blue .buy-row .btn{background:#a51d27;color:#fff}
+.reference-gear .gear-silver .buy-row .btn{background:var(--metal);color:#111}
+.reference-gear .callout{width:min(83%,1270px);margin:0 auto;background:#17130f;gap:4%;padding:clamp(20px,2.2vw,35px) clamp(20px,3vw,46px)}
+.reference-gear .callout p{font:400 clamp(12px,1.05vw,16px)/1.65 var(--body-font);text-align:left}
+.reference-gear .callout .btn{font-size:clamp(21px,1.9vw,30px);min-width:clamp(132px,13vw,200px);min-height:42px;padding:9px 20px}
+.reference-blog{padding:0 0 clamp(64px,9.2vw,140px);text-align:center}
+.reference-blog h2{padding:0 4%;color:#e9e7e7}
+.reference-blog .blog-grid{width:min(78.2%,1190px);margin:clamp(46px,7vw,108px) auto 0;gap:4.5vw 5.4vw;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;text-align:left}
+.reference-blog .blog-card{background:#0c0c0c;border:2px solid #f5f3f3;border-radius:clamp(12px,1.45vw,22px);display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.reference-blog .blog-card>.blog-photo{padding:0;position:relative;aspect-ratio:1.6;background:#151515;overflow:hidden}
+.reference-blog .blog-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.reference-blog .blog-card h3{position:absolute;left:3%;bottom:5%;max-width:74%;margin:0;color:#ffca15;font-size:clamp(14px,1.31vw,21px);font-weight:500;line-height:1.22;text-shadow:0 1px 5px #000}
+.reference-blog .blog-card:nth-child(2) h3{max-width:94%}
+.reference-blog .blog-card>.blog-excerpt{padding:clamp(11px,1.1vw,18px) 3.1% 18px;flex:1;min-height:clamp(150px,17vw,260px)}
+.reference-blog .blog-excerpt p{color:#d8d7d0;font-size:clamp(14px,1.28vw,20px);font-weight:500;line-height:1.23;margin:0}
+.footer{background:#060606;border-top:3px solid transparent;border-image:var(--yellow) 1;color:#c9c9c9}
+.footer .foot-grid{max-width:1650px;margin:auto;padding:clamp(30px,3.3vw,52px) 4.4% clamp(26px,2.3vw,35px);grid-template-columns:1.9fr .86fr 1.23fr 1.18fr .8fr;gap:2.7%;align-items:start}
+.footer .foot-grid>div:not(:first-child){padding-top:clamp(8px,1.15vw,18px)}
+.footer .foot-brand img.footer-reference-brand{width:clamp(180px,19.2vw,290px);max-width:100%;height:auto;border-radius:0;display:block}
+.footer .foot-grid>div:first-child>p{font-size:clamp(13px,1.25vw,19px);line-height:1.2;margin:15px 0 0;max-width:260px}
+.footer b{display:block;color:#ffcf00;font-size:clamp(11px,1.07vw,16px);font-weight:700;line-height:1.2;margin-bottom:4px;letter-spacing:0}
+.footer .foot-grid a:not(.brand):not(.social-icon),.footer .foot-grid p{font-size:clamp(12px,.98vw,15px);line-height:1.55;margin:0;color:#c9c9c9;overflow-wrap:anywhere}
+.footer .foot-grid>div:first-child>p{font-size:clamp(13px,1.25vw,19px);margin-top:15px;line-height:1.2}
+.footer .foot-grid>div:last-child p{font-size:clamp(10px,.85vw,13px)}
+.footer .socials{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(8px,.85vw,13px);margin-top:clamp(28px,4.3vw,65px)}
+.footer .socials .social-icon{display:block;width:clamp(20px,1.75vw,27px);height:clamp(20px,1.75vw,27px);padding:0;border:0;margin:0;flex:none}
+.footer .social-icon img{width:100%;height:100%;display:block;object-fit:contain}
+.footer .socials .social-extra{padding:2px 5px}
+.footer .copyright{border-top:1px solid #e0e0e0;font:400 clamp(11px,.98vw,15px)/1.5 var(--body-font);padding:clamp(24px,2.5vw,38px) 6%}
+@media(max-width:800px){
+ .reference-gear .center>p{max-width:94%}
+ .reference-gear .gear-grid{grid-template-columns:repeat(2,minmax(0,1fr));width:90%;gap:20px;margin:44px auto 50px}
+ .reference-gear .callout{width:90%;flex-direction:column;text-align:center}
+ .reference-gear .callout p{text-align:center}
+ .reference-blog .blog-grid{width:90%;gap:20px}
+ .reference-blog .blog-excerpt p{font-size:14px;line-height:1.4}
+ .reference-blog .blog-card>.blog-excerpt{min-height:0}
+ .footer .foot-grid{grid-template-columns:1fr 1fr;gap:26px;padding:32px 6%}
+ .footer .foot-grid>div:not(:first-child){padding-top:0}
+ .footer .foot-grid>div:first-child{grid-column:span 2}
+ .footer .socials{margin-top:22px}
+}
+@media(max-width:520px){
+ .reference-gear .gear-grid,.reference-blog .blog-grid{grid-template-columns:1fr;max-width:400px}
+ .reference-gear .gear-info{padding:18px}
+ .reference-gear .gear-info h3{font-size:26px}
+ .reference-gear .gear-info p{font-size:13px}
+ .reference-gear .buy-row .btn{font-size:11px}
+ .reference-blog .blog-card h3{font-size:15px}
+ .reference-blog .blog-card>.blog-excerpt{padding:14px 13px 20px}
+ .footer .foot-grid{gap:24px 20px}
+}
+
+/* Final optical alignment to the reference. */
+.reference-gear .center>p{max-width:min(68%,970px);font-weight:300;margin-top:1.6vw}
+.reference-gear .gear-info h3{font-size:clamp(22px,2.2vw,34px)}
+.reference-gear .buy-row>a.btn:only-child{margin-left:auto}
+.reference-gear .callout p{font-weight:300}
+.footer .foot-grid a:not(.brand):not(.social-icon),.footer .foot-grid p,.footer .copyright{font-weight:300}
+@media(min-width:1000px){.footer .foot-grid{grid-template-columns:1.88fr .82fr 1.19fr 1.16fr .95fr;gap:2.6%}.footer .foot-grid>div:last-child b{white-space:nowrap}}
+@media(max-width:800px){.reference-gear .center>p{max-width:94%}}
