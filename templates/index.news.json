@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "s0": {
+      "type": "news-hero",
+      "settings": {}
+    },
+    "s1": {
+      "type": "news-intro",
+      "settings": {}
+    },
+    "s2": {
+      "type": "news-form",
+      "settings": {}
+    },
+    "pecanstory": {
+      "settings": {},
+      "type": "news-pecan-story"
+    },
+    "blackstory": {
+      "settings": {},
+      "type": "news-black-story"
+    },
+    "featuredblog": {
+      "settings": {},
+      "type": "home-blog"
+    }
+  },
+  "order": [
+    "s0",
+    "s1",
+    "pecanstory",
+    "blackstory",
+    "featuredblog",
+    "s2"
+  ]
+}

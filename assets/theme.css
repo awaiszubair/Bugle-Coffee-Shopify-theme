@@ -153,3 +153,14 @@ h1.gold,h2.gold,h3.gold,.gold{background:var(--yellow);background-clip:text;-web
 .footer .foot-grid a:not(.brand):not(.social-icon),.footer .foot-grid p,.footer .copyright{font-weight:300}
 @media(min-width:1000px){.footer .foot-grid{grid-template-columns:1.88fr .82fr 1.19fr 1.16fr .95fr;gap:2.6%}.footer .foot-grid>div:last-child b{white-space:nowrap}}
 @media(max-width:800px){.reference-gear .center>p{max-width:94%}}
+
+/* Navigation icons and aligned product purchase controls. */
+.header-actions .header-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;gap:3px;color:inherit;line-height:1}
+.header-actions .header-icon svg{display:block;width:clamp(20px,1.8vw,28px);height:clamp(20px,1.8vw,28px)}
+.header-actions .header-cart small{font-size:11px}
+.reference-gear .buy-row{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px}
+.reference-gear .buy-row form{margin:0}
+.reference-gear .buy-row .btn{white-space:nowrap;min-width:0}
+.reference-gear .buy-row .demo-add:disabled{opacity:1;cursor:not-allowed;transform:none;filter:none}
+.news-coffee-story .story-block{padding-top:5vw}
+@media(max-width:800px){.header-actions .header-icon svg{width:22px;height:22px}}

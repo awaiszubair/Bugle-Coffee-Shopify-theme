@@ -1,0 +1,19 @@
+{%- if destination == 'shop' -%}
+  {%- assign target = pages['the-shop'] -%}
+  {%- if target == blank -%}{%- assign target = pages['shop'] -%}{%- endif -%}
+  {%- if target != blank -%}
+    {{- target.url -}}{%- unless target.template_suffix == 'shop' -%}?view=shop{%- endunless -%}
+  {%- else -%}
+    {{- routes.all_products_collection_url -}}?view=shop
+  {%- endif -%}
+{%- elsif destination == 'news' -%}
+  {%- assign target = pages['news-events'] -%}
+  {%- if target == blank -%}{%- assign target = pages['news-and-events'] -%}{%- endif -%}
+  {%- if target != blank -%}
+    {{- target.url -}}{%- unless target.template_suffix == 'news' -%}?view=news{%- endunless -%}
+  {%- elsif blogs['news'] != blank -%}
+    {{- blogs['news'].url -}}?view=events
+  {%- else -%}
+    {{- routes.root_url -}}?view=news
+  {%- endif -%}
+{%- endif -%}
