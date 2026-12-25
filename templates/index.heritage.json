@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "s0": {
+      "type": "heritage-hero",
+      "settings": {}
+    },
+    "s1": {
+      "type": "heritage-about",
+      "settings": {}
+    },
+    "s2": {
+      "type": "heritage-stories",
+      "settings": {}
+    },
+    "s3": {
+      "type": "heritage-initiatives",
+      "settings": {}
+    }
+  },
+  "order": [
+    "s0",
+    "s1",
+    "s2",
+    "s3"
+  ]
+}

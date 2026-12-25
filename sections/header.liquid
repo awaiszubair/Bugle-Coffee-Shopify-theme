@@ -1,5 +1,6 @@
 {% capture shop_url %}{% render 'bugle-page-url', destination: 'shop' %}{% endcapture %}
 {% capture news_url %}{% render 'bugle-page-url', destination: 'news' %}{% endcapture %}
+{% capture heritage_url %}{% render 'bugle-page-url', destination: 'heritage' %}{% endcapture %}
 <header class="header">
   <a class="brand" href="{{ routes.root_url }}"><img src="{{ 'logo.png' | asset_url }}" alt=""><img class="wordmark" src="{{ 'wordmark.jpg' | asset_url }}" alt="The Bugle Coffee"></a>
   <nav id="main-nav" aria-label="Main navigation">
@@ -16,6 +17,10 @@
           {% assign menu_url = news_url %}
           {% assign menu_active = false %}
           {% if template.suffix == 'news' or template.suffix == 'events' %}{% assign menu_active = true %}{% endif %}
+        {% elsif menu_key == 'our-heritage' or menu_key == 'heritage' or link.url == '/pages/our-heritage' %}
+          {% assign menu_url = heritage_url %}
+          {% assign menu_active = false %}
+          {% if template.suffix == 'heritage' %}{% assign menu_active = true %}{% endif %}
         {% elsif menu_key == 'home' and template.suffix != blank %}
           {% assign menu_active = false %}
         {% endif %}
@@ -24,7 +29,7 @@
     {% else %}
       <a href="{{ routes.root_url }}"{% if template.name == 'index' and template.suffix == blank %} aria-current="page"{% endif %}>Home</a>
       <a href="{{ shop_url | strip | escape }}"{% if template.suffix == 'shop' %} aria-current="page"{% endif %}>The Shop</a>
-      <a href="/pages/our-heritage">Our Heritage</a>
+      <a href="{{ heritage_url | strip | escape }}"{% if template.suffix == 'heritage' %} aria-current="page"{% endif %}>Our Heritage</a>
       <a href="{{ news_url | strip | escape }}"{% if template.suffix == 'news' or template.suffix == 'events' %} aria-current="page"{% endif %}>News &amp; Events</a>
       <a href="/pages/contact">Contact Us</a>
     {% endif %}

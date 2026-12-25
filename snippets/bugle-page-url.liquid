@@ -16,4 +16,12 @@
   {%- else -%}
     {{- routes.root_url -}}?view=news
   {%- endif -%}
+{%- elsif destination == 'heritage' -%}
+  {%- assign target = pages['our-heritage'] -%}
+  {%- if target == blank -%}{%- assign target = pages['heritage'] -%}{%- endif -%}
+  {%- if target != blank -%}
+    {{- target.url -}}{%- unless target.template_suffix == 'heritage' -%}?view=heritage{%- endunless -%}
+  {%- else -%}
+    {{- routes.root_url -}}?view=heritage
+  {%- endif -%}
 {%- endif -%}
