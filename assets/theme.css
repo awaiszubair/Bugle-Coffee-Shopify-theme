@@ -238,29 +238,39 @@ h1.gold,h2.gold,h3.gold,.gold{background:var(--yellow);background-clip:text;-web
 .news-intro h2,.bugle-news-page .news-intro h2{font-size:clamp(40px,8.35vw,120px);line-height:.98;margin:0 0 4.6vw}
 .news-intro p,.bugle-news-page .news-intro p{width:100%;max-width:85%;font-size:clamp(12px,1.25vw,19px);font-weight:400;line-height:1.65;margin:0 auto 3.4vw;color:#ddd9d5}
 .news-intro .notice,.bugle-news-page .news-intro .notice{background:#1b1613;max-width:80%;padding:3vw 1.5vw;margin:5.4vw auto 0;font-size:clamp(11px,1.25vw,18px);line-height:1.6}
-.news-form-shell,.bugle-news-page .news-form-shell{background:#161311;width:100%;max-width:none;padding:3.5vw 9% 9.8vw;margin:0}
-.news-form-shell .signup-form,.bugle-news-page .news-form-shell .signup-form{--form-inset:8.5vw;background:#181412;border:1px solid #3a342f;width:100%;max-width:none;padding:3.9vw var(--form-inset) 4.5vw}
-.news-form-shell .signup-form .eyebrow{font-size:clamp(10px,1.23vw,17px);letter-spacing:0;margin-bottom:2.6vw}
-.news-form-shell .signup-form h2{font-size:clamp(35px,5.5vw,80px);line-height:1.02;margin:0 0 2.3vw}
-.news-form-shell .signup-form .center>p{font-size:clamp(11px,1.23vw,18px);line-height:1.5;margin:0 auto 5.2vw;max-width:none;font-weight:400}
-.news-form-shell .signup-form form{margin-top:0}
-.news-form-shell .signup-form h4{font:400 clamp(11px,1.28vw,18px)/1.3 var(--body-font);letter-spacing:.2em;margin:0 0 3vw}
-.news-form-shell .signup-form label{font:400 clamp(11px,1.25vw,18px)/1.4 var(--body-font);color:#d4cfca;letter-spacing:0;margin-bottom:1.9vw}
-.news-form-shell .fields.two{gap:1.8vw}
-.news-form-shell .signup-form input:not([type=checkbox]){background:#181412;border:1px solid #38322e;min-height:clamp(42px,4.35vw,65px);margin-top:.65vw;border-radius:0}
-.news-form-shell .signup-form fieldset{margin:1vw 0 0}
-.news-form-shell .signup-form legend{font-size:clamp(11px,1.22vw,18px);margin-bottom:2vw}
-.news-form-shell .choices{gap:1.1vw .9vw}
-.news-form-shell .choices label{gap:.4vw;margin:0;font-size:clamp(10px,1.14vw,17px);line-height:1.4}
-.news-form-shell .choices input{margin:0;width:clamp(14px,1.55vw,22px);height:clamp(14px,1.55vw,22px);flex:none;accent-color:#ffd700}
-.news-form-shell .choices.vertical{gap:1.2vw}
+/* News & Events signup — measurements and type hierarchy from page 4 of V5. */
+.news-form-shell,.bugle-news-page .news-form-shell{background:#161311;width:100%;max-width:none;padding:3.5vw 8.9% 9.8vw;margin:0}
+.news-form-shell .signup-form,.bugle-news-page .news-form-shell .signup-form{--form-inset:8.85vw;--news-form-type:clamp(11px,1.279vw,20px);--news-field-border:#342b28;background:#181412;border:1px solid #382d2a;width:100%;max-width:none;padding:3.7vw var(--form-inset) 4.35vw;font:400 var(--news-form-type)/1.65 var(--body-font);color:#d6d2cf}
+.news-form-shell .signup-form .eyebrow{font:400 var(--news-form-type)/1.3 var(--body-font);letter-spacing:0;margin:0 0 2.4vw}
+.news-form-shell .signup-form h2{font:700 clamp(36px,6.05vw,96px)/1 var(--heading);letter-spacing:0;margin:0 0 2.15vw}
+.news-form-shell .signup-form .center>p{font:400 var(--news-form-type)/1.5 var(--body-font);margin:0 auto 5.35vw;max-width:none}
+.news-form-shell .signup-form form{margin:0}
+.news-form-shell .signup-form h4{font:400 var(--news-form-type)/1.3 var(--body-font);letter-spacing:.2em;margin:0 0 3.1vw}
+.news-form-shell .signup-form label{font:400 var(--news-form-type)/1.25 var(--body-font);color:#d6d2cf;letter-spacing:0;margin-bottom:2vw}
+.news-form-shell .fields.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.85vw}
+.news-form-shell .signup-form input[type=text],.news-form-shell .signup-form input[type=email]{display:block;width:100%;background:transparent;border:1px solid var(--news-field-border);height:4.4vw;min-height:0;margin-top:.8vw;border-radius:0;padding:.6vw .9vw;color:inherit;font:inherit}
+.news-form-shell .signup-form input[type=text]:focus,.news-form-shell .signup-form input[type=email]:focus{border-color:#a88435;outline:1px solid #a88435;outline-offset:0}
+.news-form-shell .signup-form fieldset{min-width:0;margin:0;padding:0}
+.news-form-shell .signup-form legend{font:400 var(--news-form-type)/1.25 var(--body-font);margin:0 0 2.3vw;padding:0}
+.news-form-shell .choices{display:flex;flex-wrap:wrap;align-items:center;gap:1.65vw .9vw}
+.news-form-shell .choices label{display:inline-flex;align-items:center;gap:.45vw;margin:0;font:400 var(--news-form-type)/1.25 var(--body-font);white-space:nowrap;cursor:pointer}
+.news-form-shell .news-contact-choices{column-gap:.72vw;margin-right:-.65vw}
+.news-form-shell .choices .news-other-choice{flex-basis:100%}
+.news-form-shell .choices input{appearance:none;-webkit-appearance:none;display:grid;place-items:center;margin:0;width:1.48vw;height:1.48vw;min-width:12px;min-height:12px;flex:none;border:clamp(1px,.12vw,2px) solid #c8c4c0;border-radius:clamp(3px,.43vw,6px);background:transparent;color:#171412;cursor:pointer}
+.news-form-shell .choices input:checked{background:#ffdc00;border-color:#ffdc00}
+.news-form-shell .choices input:checked::after{content:"";width:45%;height:65%;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-8%) rotate(45deg)}
+.news-form-shell .choices input:focus-visible{outline:2px solid #ffdc00;outline-offset:3px}
+.news-form-shell .choices.vertical{flex-direction:column;align-items:flex-start;gap:1.3vw}
+.news-form-shell .choices.vertical label{gap:1.05vw}
 .news-form-shell .signup-form hr,.bugle-news-page .news-form-shell .signup-form hr{margin:4.6vw calc(-1 * var(--form-inset)) 4vw;border:0;border-top:2px solid #d8d3ce}
-.news-form-shell .signup-form form>p:not(.privacy):not(.news-policy-links){font-size:clamp(12px,1.25vw,18px);margin:0 0 2.4vw}
-.news-form-shell .news-captcha-preview{border:1px dashed #4a4138;padding:2vw 2.5vw;margin:6.2vw 0 4vw;font-size:clamp(11px,1.17vw,17px);line-height:1.7}
-.news-form-shell .news-policy-links{font-size:clamp(11px,1.12vw,16px);text-align:center;margin:5.4vw 0 0}
-.news-form-shell .news-policy-links a{text-decoration:underline;color:#b6b5c9}
-.news-form-shell .privacy{font-size:clamp(11px,1.23vw,18px);line-height:1.65;margin:6.3vw 0 5.6vw}
-.news-form-shell .signup-form .btn.wide{font-family:var(--heading);font-size:clamp(21px,2.35vw,34px);min-height:clamp(42px,4.2vw,64px)}
+.news-form-shell .news-notification-description{font:400 var(--news-form-type)/1.5 var(--body-font);margin:-.8vw 0 2.25vw}
+.news-form-shell .news-form-end{margin-inline:-.85vw}
+.news-form-shell .news-captcha-preview{border:1px dashed #4a4138;padding:1.7vw 2.55vw;margin:6.5vw 1% 0;font:400 var(--news-form-type)/1.65 var(--body-font)}
+.news-form-shell .news-policy-links{font:400 var(--news-form-type)/1.55 var(--body-font);text-align:center;margin:5.45vw 0 0}
+.news-form-shell .news-policy-links a{text-decoration:underline;color:#6e9dd5;overflow-wrap:anywhere}
+.news-form-shell .privacy{font:400 var(--news-form-type)/1.65 var(--body-font);margin:5.6vw 0 5.7vw}
+.news-form-shell .signup-form .btn.wide{width:calc(100% + .9vw);font:700 clamp(20px,2.44vw,37px)/1 var(--heading);min-height:4.15vw;padding:.55vw 1vw;letter-spacing:0;border:0}
+.news-form-shell .news-form-status,.news-form-shell .errors{margin:0 0 2vw;padding:1vw;border:1px solid #6e5e3c}
 .bugle-news-page .footer,body:has(.news-intro) .footer{background:#171210}
 
 /* V5 page 3: original photographic composition and framed artwork. */
@@ -322,14 +332,26 @@ h1.gold,h2.gold,h3.gold,.gold{background:var(--yellow);background-clip:text;-web
  .news-intro p,.bugle-news-page .news-intro p{max-width:100%;margin-bottom:22px}
  .news-intro .notice,.bugle-news-page .news-intro .notice{max-width:100%;padding:19px;margin-top:28px}
  .news-form-shell,.bugle-news-page .news-form-shell{padding:22px 6% 55px}
- .news-form-shell .signup-form,.bugle-news-page .news-form-shell .signup-form{--form-inset:6vw;padding:28px var(--form-inset)}
+ .news-form-shell .signup-form,.bugle-news-page .news-form-shell .signup-form{--form-inset:6vw;--news-form-type:12px;padding:28px var(--form-inset)}
+ .news-form-shell .signup-form .eyebrow{margin-bottom:18px}
+ .news-form-shell .signup-form h2{font-size:clamp(32px,6vw,48px);margin-bottom:15px}
  .news-form-shell .signup-form .center>p{margin-bottom:30px}
  .news-form-shell .signup-form h4{margin-bottom:19px}
  .news-form-shell .signup-form label{margin-bottom:17px}
- .news-form-shell .choices label{margin:0;gap:6px}
- .news-form-shell .choices,.news-form-shell .choices.vertical{gap:10px}
+ .news-form-shell .fields.two{gap:12px}
+ .news-form-shell .signup-form input[type=text],.news-form-shell .signup-form input[type=email]{height:42px;margin-top:6px;padding:8px 10px}
+ .news-form-shell .signup-form legend{margin-bottom:16px}
+ .news-form-shell .choices label,.news-form-shell .choices.vertical label{margin:0;gap:7px}
+ .news-form-shell .choices,.news-form-shell .choices.vertical{gap:12px}
+ .news-form-shell .news-contact-choices{margin-right:0}
+ .news-form-shell .choices input{width:16px;height:16px}
  .news-form-shell .signup-form hr,.bugle-news-page .news-form-shell .signup-form hr{margin:28px calc(-1 * var(--form-inset))}
- .news-form-shell .privacy{margin:34px 0 28px}
+ .news-form-shell .news-notification-description{margin:0 0 16px}
+ .news-form-shell .news-form-end{margin:0}
+ .news-form-shell .news-captcha-preview{padding:14px;margin:32px 0 0}
+ .news-form-shell .news-policy-links{margin-top:27px}
+ .news-form-shell .privacy{margin:30px 0 28px}
+ .news-form-shell .signup-form .btn.wide{width:100%;min-height:44px;padding:9px 12px}
 }
 @media(max-width:520px){
  .heritage-banner{min-height:350px}
@@ -338,5 +360,5 @@ h1.gold,h2.gold,h3.gold,.gold{background:var(--yellow);background-clip:text;-web
  .heritage-stories .heritage-reference-frame{width:min(82%,360px);margin:0 auto}
  .heritage-initiatives .initiatives-grid{grid-template-columns:1fr}
  .news-form-shell .signup-form,.bugle-news-page .news-form-shell .signup-form{--form-inset:5vw}
- .news-form-shell .fields.two{gap:0}
+ .news-form-shell .fields.two{grid-template-columns:1fr;gap:0}
 }
