@@ -30,7 +30,7 @@
     "s2": {
       "type": "shop-black",
       "settings": {
-        "product": "",
+        "product": "bugle-black-coffee",
         "highlight_count": 1,
         "highlight_position": "end"
       }
