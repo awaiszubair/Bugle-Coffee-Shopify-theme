@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "s0": {
@@ -14,11 +23,17 @@
     },
     "s3": {
       "type": "home-gear",
-      "settings": {}
+      "settings": {
+        "product_1": "1897-foil-mug",
+        "product_2": "lone-star-field-cap",
+        "product_3": "black-steel-tumbler"
+      }
     },
     "s4": {
       "type": "home-blog",
-      "settings": {}
+      "settings": {
+        "blog": ""
+      }
     }
   },
   "order": [
