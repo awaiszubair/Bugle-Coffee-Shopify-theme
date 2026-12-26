@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "s0": {
@@ -6,23 +15,35 @@
     },
     "s1": {
       "type": "shop-pecan",
-      "settings": {}
+      "settings": {
+        "product": "texas-pecan-coffee",
+        "highlight_count": 2,
+        "highlight_position": "start"
+      }
+    },
+    "pecanstory": {
+      "type": "news-pecan-story",
+      "settings": {
+        "article": ""
+      }
     },
     "s2": {
       "type": "shop-black",
-      "settings": {}
+      "settings": {
+        "product": "",
+        "highlight_count": 1,
+        "highlight_position": "end"
+      }
+    },
+    "blackstory": {
+      "type": "news-black-story",
+      "settings": {
+        "article": ""
+      }
     },
     "s3": {
       "type": "newsletter",
       "settings": {}
-    },
-    "pecanstory": {
-      "settings": {},
-      "type": "news-pecan-story"
-    },
-    "blackstory": {
-      "settings": {},
-      "type": "news-black-story"
     }
   },
   "order": [
