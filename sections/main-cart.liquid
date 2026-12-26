@@ -1,2 +1,76 @@
-<section class="container intro"><h1>Your cart</h1>{% if cart.item_count == 0 %}<p>Your cart is empty.</p><a class="btn yellow" href="/collections/all">SHOP NOW</a>{% else %}<form action="{{ routes.cart_url }}" method="post">{% for item in cart.items %}<div class="cart-row"><a href="{{ item.url }}">{{ item.title }}</a><label>Quantity<input type="number" name="updates[]" value="{{ item.quantity }}" min="0"></label><b>{{ item.final_line_price | money }}</b><a href="{{ item.url_to_remove }}">Remove</a></div>{% endfor %}<p>Total: {{ cart.total_price | money }}</p><button name="update" class="btn silver">UPDATE CART</button><button name="checkout" class="btn yellow">CHECKOUT</button></form>{% endif %}</section>
+<section class="bugle-cart">
+  <div class="bugle-cart-inner">
+    <div class="bugle-cart-heading">
+      <div>
+        <h1>YOUR <span class="gold">CART.</span></h1>
+        {% if cart.item_count > 0 %}<p>{{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %} in your cart</p>{% endif %}
+      </div>
+      <a class="bugle-cart-back" href="{% render 'bugle-page-url', destination: 'shop' %}"><span aria-hidden="true">&larr;</span> Continue shopping</a>
+    </div>
+
+    {% if cart.item_count == 0 %}
+      <div class="bugle-cart-empty">
+        <h2>Your cart is empty.</h2>
+        <a class="btn yellow" href="{% render 'bugle-page-url', destination: 'shop' %}">SHOP NOW</a>
+      </div>
+    {% else %}
+      <form class="bugle-cart-layout" action="{{ routes.cart_url }}" method="post">
+        <div class="bugle-cart-items">
+          <div class="bugle-cart-column-head" aria-hidden="true"><span>PRODUCT</span><span>QUANTITY</span><span>TOTAL</span></div>
+          {% for item in cart.items %}
+            <article class="bugle-cart-item">
+              <div class="bugle-cart-item-product">
+                <a class="bugle-cart-image" href="{{ item.url }}" aria-label="{{ item.product.title | escape }}">
+                  {% if item.image != blank %}
+                    {{ item.image | image_url: width: 360 | image_tag: loading: 'lazy', alt: item.product.title }}
+                  {% else %}
+                    {{ 'product-1' | placeholder_svg_tag: 'bugle-cart-placeholder' }}
+                  {% endif %}
+                </a>
+                <div class="bugle-cart-item-info">
+                  <a class="bugle-cart-product-name" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                  {% unless item.product.has_only_default_variant %}<p class="bugle-cart-variant">{{ item.variant.title | escape }}</p>{% endunless %}
+                  {% if item.selling_plan_allocation != blank %}<p class="bugle-cart-variant">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>{% endif %}
+                  {% for property in item.properties %}
+                    {% assign property_first_char = property.first | slice: 0 %}
+                    {% if property.last != blank and property_first_char != '_' %}
+                      <p class="bugle-cart-variant">{{ property.first | escape }}: {{ property.last | escape }}</p>
+                    {% endif %}
+                  {% endfor %}
+                  <p class="bugle-cart-unit-price">{{ item.final_price | money }} each</p>
+                  <a class="bugle-cart-remove" href="{{ item.url_to_remove }}" aria-label="Remove {{ item.product.title | escape }}">Remove</a>
+                </div>
+              </div>
+              <div class="bugle-cart-quantity">
+                <label class="bugle-cart-mobile-label" for="CartQuantity-{{ section.id }}-{{ forloop.index }}">Quantity</label>
+                <div class="bugle-cart-stepper" data-cart-stepper>
+                  <button type="button" data-cart-step="-1" aria-label="Decrease quantity of {{ item.product.title | escape }}" hidden>&minus;</button>
+                  <input id="CartQuantity-{{ section.id }}-{{ forloop.index }}" name="updates[]" type="number" value="{{ item.quantity }}" min="0" step="1" inputmode="numeric" aria-label="Quantity of {{ item.product.title | escape }}">
+                  <button type="button" data-cart-step="1" aria-label="Increase quantity of {{ item.product.title | escape }}" hidden>+</button>
+                </div>
+              </div>
+              <div class="bugle-cart-line-total">
+                <span class="bugle-cart-mobile-label">Total</span>
+                {% if item.original_line_price > item.final_line_price %}<s>{{ item.original_line_price | money }}</s>{% endif %}
+                <strong>{{ item.final_line_price | money }}</strong>
+              </div>
+            </article>
+          {% endfor %}
+          <div class="bugle-cart-update"><button type="submit" name="update" class="btn silver">UPDATE CART</button></div>
+        </div>
+
+        <aside class="bugle-cart-summary" aria-label="Order summary">
+          <h2>ORDER <span class="gold">SUMMARY</span></h2>
+          <div class="bugle-cart-summary-line"><span>Subtotal</span><strong>{{ cart.items_subtotal_price | money }}</strong></div>
+          {% for discount in cart.cart_level_discount_applications %}
+            <div class="bugle-cart-summary-line bugle-cart-discount"><span>{{ discount.title | escape }}</span><strong>&minus;{{ discount.total_allocated_amount | money }}</strong></div>
+          {% endfor %}
+          <div class="bugle-cart-summary-total"><span>Estimated total</span><strong>{{ cart.total_price | money }}</strong></div>
+          <p class="bugle-cart-tax-note">{% if cart.taxes_included %}Taxes included. Shipping calculated at checkout.{% else %}Shipping and applicable taxes calculated at checkout.{% endif %}</p>
+          <button type="submit" name="checkout" class="btn yellow bugle-cart-checkout">CHECKOUT <span aria-hidden="true">&rarr;</span></button>
+        </aside>
+      </form>
+    {% endif %}
+  </div>
+</section>
 {% schema %}{"name": "Main Cart", "settings": [], "presets": [{"name": "Main Cart"}]}{% endschema %}
