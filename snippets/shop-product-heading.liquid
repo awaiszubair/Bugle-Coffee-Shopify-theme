@@ -1,0 +1,20 @@
+{% liquid
+  assign title_words = title | strip | split: ' '
+  assign word_count = title_words.size
+  assign highlighted_count = highlight_count | at_least: 1 | at_most: word_count
+  assign remaining_count = word_count | minus: highlighted_count
+  if highlight_position == 'end'
+    assign plain_words = title_words | slice: 0, remaining_count | join: ' '
+    assign gold_words = title_words | slice: remaining_count, highlighted_count | join: ' '
+  else
+    assign gold_words = title_words | slice: 0, highlighted_count | join: ' '
+    assign plain_words = title_words | slice: highlighted_count, remaining_count | join: ' '
+  endif
+%}
+<h2>
+  {% if highlight_position == 'end' %}
+    {% if plain_words != blank %}{{ plain_words | upcase | escape }}<br>{% endif %}<span class="gold">{{ gold_words | upcase | escape }}</span>
+  {% else %}
+    <span class="gold">{{ gold_words | upcase | escape }}</span>{% if plain_words != blank %}<br>{{ plain_words | upcase | escape }}{% endif %}
+  {% endif %}
+</h2>

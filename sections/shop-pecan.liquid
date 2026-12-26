@@ -1,2 +1,28 @@
-<section class="container shop-feature shop-pecan-feature"><div class="shop-product"><img class="shop-texas-flag" src="{{ 'texas-flag.png' | asset_url }}" alt="" aria-hidden="true" loading="lazy"><div><h2><span class="gold">TEXAS PECAN</span><br> COFFEE</h2><p>THERE'S GOOD REASON THE PECAN TREE IS THE TEXAS STATE TREE. RUGGED AND RESILIENT LIKE OUR PEOPLE, PECAN TREES HAVE BEEN A PART OF TEXAS LAND, TEXAS TABLES, AND HAVE BEEN INTRICATELY WOVEN INTO OUR DAILY WAY OF LIFE ALONG THE AMERICAN SOUTHWEST FOR AS LONG AS NATIVE AMERICAN AND TEXAS HISTORY CAN BE TRACED.</p></div><div class="coffee-bag"><img class="" src="{{ 'pecan-coffee.png' | asset_url }}" alt="pecan coffee bag" loading="lazy">{% if section.settings.product != blank %}<a class="btn outline" href="{{ section.settings.product.url }}">+ SHOP NOW</a>{% else %}<a class="btn outline" href="/collections/all">+ SHOP NOW</a>{% endif %}</div></div></section>
-{% schema %}{"name": "Shop Pecan", "settings": [{"type": "product", "id": "product", "label": "Coffee product"}], "presets": [{"name": "Shop Pecan"}]}{% endschema %}
+{% liquid
+  assign coffee_product = section.settings.product
+  assign heading_title = coffee_product.title | default: 'TEXAS PECAN COFFEE'
+  assign highlight_count = section.settings.highlight_count | default: 2
+  assign highlight_position = section.settings.highlight_position | default: 'start'
+%}
+<section class="container shop-feature shop-pecan-feature"><div class="shop-product"><img class="shop-texas-flag" src="{{ 'texas-flag.png' | asset_url }}" alt="" aria-hidden="true" loading="lazy"><div>{% render 'shop-product-heading', title: heading_title, highlight_count: highlight_count, highlight_position: highlight_position %}{% if coffee_product != blank %}<div class="shop-product-description">{{ coffee_product.description }}</div>{% else %}<p>THERE'S GOOD REASON THE PECAN TREE IS THE TEXAS STATE TREE. RUGGED AND RESILIENT LIKE OUR PEOPLE, PECAN TREES HAVE BEEN A PART OF TEXAS LAND, TEXAS TABLES, AND HAVE BEEN INTRICATELY WOVEN INTO OUR DAILY WAY OF LIFE ALONG THE AMERICAN SOUTHWEST FOR AS LONG AS NATIVE AMERICAN AND TEXAS HISTORY CAN BE TRACED.</p>{% endif %}</div><div class="coffee-bag">
+  {% if coffee_product != blank %}
+    {% if coffee_product.featured_image != blank %}
+      {{ coffee_product.featured_image | image_url: width: 1000 | image_tag: loading: 'lazy' }}
+    {% endif %}
+    <a class="btn outline" href="{{ coffee_product.url }}">+ SHOP NOW</a>
+  {% else %}
+    <img src="{{ 'pecan-coffee.png' | asset_url }}" alt="pecan coffee bag" loading="lazy">
+    <a class="btn outline" href="/collections/all">+ SHOP NOW</a>
+  {% endif %}
+</div></div></section>
+{% schema %}
+{
+  "name": "Shop Pecan",
+  "settings": [
+    {"type": "product", "id": "product", "label": "Coffee product"},
+    {"type": "range", "id": "highlight_count", "label": "Highlighted word count", "min": 1, "max": 10, "step": 1, "default": 2},
+    {"type": "select", "id": "highlight_position", "label": "Highlight position", "options": [{"value": "start", "label": "Start"}, {"value": "end", "label": "End"}], "default": "start"}
+  ],
+  "presets": [{"name": "Shop Pecan"}]
+}
+{% endschema %}
